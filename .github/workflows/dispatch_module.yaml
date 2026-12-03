@@ -18,12 +18,20 @@ on:
                     - 'PHP8.5/MariaDb11'
                 default: 'PHP8.3/MySQL8.0'
                 description: 'Limit to one PHP/MySQL combination'
+            shop_version:
+                type: choice
+                options:
+                    - 'both'
+                    - '7.6.x'
+                    - '7.7.x'
+                default: 'both'
+                description: 'Shop version(s) to test against'
 
 jobs:
     build_testplan:
         runs-on: ubuntu-latest
         outputs:
-            testplan: '${{ steps.build.outputs.testplan }}'
+            limit: '${{ steps.build.outputs.limit }}'
         steps:
             - name: 'Build testplan'
               id: build
@@ -45,18 +53,44 @@ jobs:
                        exit 1
                        ;;
                   esac
-                  # shellcheck disable=SC2088
-                  TESTPLAN="~/defaults/7.6.x.yaml,${LIMIT}~/graphql-base.yaml"
-                  echo "testplan=${TESTPLAN}" | tee -a "${GITHUB_OUTPUT}"
+                  echo "limit=${LIMIT}" | tee -a "${GITHUB_OUTPUT}"
 
-    dispatch_stable:
+    dispatch_7_6:
         needs: build_testplan
+        if: ${{ inputs.shop_version == 'both' || inputs.shop_version == '7.6.x' }}
         uses: oxid-eSales/github-actions/.github/workflows/universal_workflow_light.yaml@v5
         with:
-            testplan: ${{ needs.build_testplan.outputs.testplan }}
+            testplan: '~/defaults/7.6.x.yaml,${{ needs.build_testplan.outputs.limit }}~/graphql-base.yaml,~/_custom.yaml'
             runs_on: '"ubuntu-latest"'
             defaults: 'v5'
             plan_folder: '.github/oxid-esales'
+            custom_testplan_yaml: |
+              global:
+                title: '7.6.x-{{ .Github.EventName }}-{{ .Github.RefName }}'
+              sonarcloud:
+                matrix:
+                  testplan: 'skip'
+        secrets:
+            DOCKER_HUB_USER: ${{ secrets.DOCKER_HUB_USER }}
+            DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
+            CACHE_ENDPOINT: ${{ secrets.CACHE_ENDPOINT }}
+            CACHE_ACCESS_KEY: ${{ secrets.CACHE_ACCESS_KEY }}
+            CACHE_SECRET_KEY: ${{ secrets.CACHE_SECRET_KEY }}
+            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+            SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+    dispatch_7_7:
+        needs: build_testplan
+        if: ${{ inputs.shop_version == 'both' || inputs.shop_version == '7.7.x' }}
+        uses: oxid-eSales/github-actions/.github/workflows/universal_workflow_light.yaml@v5
+        with:
+            testplan: '~/defaults/7.7.x.yaml,${{ needs.build_testplan.outputs.limit }}~/graphql-base.yaml,~/_custom.yaml'
+            runs_on: '"ubuntu-latest"'
+            defaults: 'v5'
+            plan_folder: '.github/oxid-esales'
+            custom_testplan_yaml: |
+              global:
+                title: '7.7.x-{{ .Github.EventName }}-{{ .Github.RefName }}'
         secrets:
             DOCKER_HUB_USER: ${{ secrets.DOCKER_HUB_USER }}
             DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}

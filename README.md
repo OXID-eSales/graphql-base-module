@@ -24,6 +24,7 @@ This assumes you have OXID eShop (at least `OXID-eSales/oxideshop_ce: v7.6.0` co
 
 ## Branch Compatibility
 
+* 15.0.0-beta versions (or b-7.7.x-beta branch) are compatible with latest shop compilation 7.6.x/7.7.x resp. b-7.6.x/b-7.7.x shop compilation branches
 * 14.0.x versions (or b-7.6.x branch) are compatible with latest shop compilation 7.6.x resp. b-7.6.x shop compilation branches
 * 13.x versions (or b-7.5.x branch) are compatible with latest shop compilation 7.5.x resp. b-7.5.x shop compilation branches
 * 12.0.x versions (or b-7.4.x branch) are compatible with latest shop compilation 7.4.x resp. b-7.4.x shop compilation branches
@@ -38,8 +39,8 @@ This assumes you have OXID eShop (at least `OXID-eSales/oxideshop_ce: v7.6.0` co
 ### Install
 
 ```bash
-# Install desired version of oxid-esales/graphql-base module, in this case - latest released 14.x version, While updating the version you should add additional flag --with-all-dependencies with below command.
-$ composer require oxid-esales/graphql-base ^14.0.0 --with-all-dependencies
+# Install desired version of oxid-esales/graphql-base module, in this case - latest released 15.0.0-beta version, While updating the version you should add additional flag --with-all-dependencies with below command.
+$ composer require oxid-esales/graphql-base ^15.0.0-beta.1 --with-all-dependencies
 ```
 
 You should run migrations both after installing the module and after each module update:
@@ -213,7 +214,7 @@ echo MyProject && git clone https://github.com/OXID-eSales/docker-eshop-sdk.git 
 
 2. Clone the repository to the source directory
 ```shell
-git clone --recurse-submodules https://github.com/OXID-eSales/graphql-base-module.git --branch=b-7.6.x ./source
+git clone --recurse-submodules https://github.com/OXID-eSales/graphql-base-module.git --branch=b-7.7.x-beta ./source
 ```
 
 3. Run the recipe to setup the development environment, you can decide which shop edition to install. Omitting the flag installs EE.
