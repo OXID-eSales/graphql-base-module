@@ -16,6 +16,15 @@ install:
                     "oxid-esales/twig-admin-theme": "{{ .Data.install.composer.dev_ref }}",
                     "oxid-esales/apex-theme": "{{ .Data.install.composer.dev_ref }}",
                     "oxid-esales/developer-tools": "{{ .Data.install.composer.dev_ref }}"
+                },
+                "require-dev": {
+                    "oxid-esales/oxideshop-ce": "{{ .Data.install.composer.dev_ref }}",
+                    "oxid-esales/codeception-modules": "{{ .Data.install.composer.dev_ref }}",
+                    "oxid-esales/codeception-page-objects": "{{ .Data.install.composer.dev_ref }}",
+                    "oxid-esales/developer-tools": "{{ .Data.install.composer.dev_ref }}",
+                    "oxid-esales/oxideshop-db-views-generator": "{{ .Data.install.composer.dev_ref }}",
+                    "oxid-esales/oxideshop-doctrine-migration-wrapper": "{{ .Data.install.composer.dev_ref }}",
+                    "oxid-esales/oxideshop-unified-namespace-generator": "{{ .Data.install.composer.dev_ref }}"
                 }
             }
     custom_script_container: |
