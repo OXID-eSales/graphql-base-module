@@ -32,6 +32,7 @@ jobs:
         runs-on: ubuntu-latest
         outputs:
             limit: '${{ steps.build.outputs.limit }}'
+            limit_7_7: '${{ steps.build.outputs.limit_7_7 }}'
         steps:
             - name: 'Build testplan'
               id: build
@@ -54,6 +55,8 @@ jobs:
                        ;;
                   esac
                   echo "limit=${LIMIT}" | tee -a "${GITHUB_OUTPUT}"
+                  # Shop 7.7 requires PHP 8.4+
+                  echo "limit_7_7=${LIMIT//php8.3_/php8.4_}" | tee -a "${GITHUB_OUTPUT}"
 
     dispatch_7_6:
         needs: build_testplan
@@ -84,7 +87,7 @@ jobs:
         if: ${{ inputs.shop_version == 'both' || inputs.shop_version == '7.7.x' }}
         uses: oxid-eSales/github-actions/.github/workflows/universal_workflow_light.yaml@v5
         with:
-            testplan: '~/defaults/7.7.x.yaml,${{ needs.build_testplan.outputs.limit }}~/graphql-base.yaml,~/_custom.yaml'
+            testplan: '~/defaults/7.7.x.yaml,${{ needs.build_testplan.outputs.limit_7_7 }}~/graphql-base.yaml,~/_custom.yaml'
             runs_on: '"ubuntu-latest"'
             defaults: 'v5'
             plan_folder: '.github/oxid-esales'
