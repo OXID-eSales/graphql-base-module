@@ -15,6 +15,10 @@ jobs:
             custom_testplan_yaml: |
               global:
                 title: '7.6.x-{{ .Github.EventName }}-{{ .Github.RefName }}'
+              init:
+                cache:
+                  # Unique per job, otherwise parallel jobs share one cached testplan folder
+                  name: '7.6.x-{{ .Github.EventName }}-{{ .Github.RefName }}-testplan-{{ .Env.GITHUB_REPOSITORY_ID }}-{{ .Github.SHA }}-{{ .Github.RunID }}'
               sonarcloud:
                 matrix:
                   testplan: 'skip'
@@ -39,6 +43,10 @@ jobs:
             custom_testplan_yaml: |
               global:
                 title: '7.7.x-{{ .Github.EventName }}-{{ .Github.RefName }}'
+              init:
+                cache:
+                  # Unique per job, otherwise parallel jobs share one cached testplan folder
+                  name: '7.7.x-{{ .Github.EventName }}-{{ .Github.RefName }}-testplan-{{ .Env.GITHUB_REPOSITORY_ID }}-{{ .Github.SHA }}-{{ .Github.RunID }}'
               finish:
                 slack_title: 'GraphQL Base Module 7.7.x ({{ .Github.EventName }}-{{ .Github.RefName }})'
         secrets:
