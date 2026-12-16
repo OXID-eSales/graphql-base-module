@@ -38,8 +38,7 @@
         "oxid-esales/oxideshop-unified-namespace-generator": "dev-b-7.6.x || dev-b-7.7.x"
     },
     "conflict": {
-        "oxid-esales/oxideshop-ce": "<7.6",
-        "webonyx/graphql-php": ">=15.52.1"
+        "oxid-esales/oxideshop-ce": "<7.6"
     },
     "autoload": {
         "psr-4": {
